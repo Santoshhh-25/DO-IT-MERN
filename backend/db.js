@@ -1,7 +1,8 @@
+require('dotenv').config();
 const mongoose = require("mongoose");
 const { string, boolean } = require("zod");
 
-mongoose.connect("mongodb+srv://SantoshDh:Santosh25@course-selling-app.xxf62ht.mongodb.net/Todo-app")
+mongoose.connect(process.env.MONGO_URI);
 
 const todoSchema = mongoose.Schema({
     title: string,
