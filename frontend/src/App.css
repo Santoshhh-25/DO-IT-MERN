@@ -1,0 +1,175 @@
+:root {
+    --primary-color: #6366f1;
+    /* Indigo */
+    --primary-hover: #4f46e5;
+    --background-color: #f8fafc;
+    /* Cool Gray 50 */
+    --card-background: #ffffff;
+    --text-primary: #1e293b;
+    /* Slate 800 */
+    --text-secondary: #64748b;
+    /* Slate 500 */
+    --border-color: #e2e8f0;
+    /* Slate 200 */
+    --delete-color: #ef4444;
+    /* Red 500 */
+    --delete-hover: #dc2626;
+    --complete-color: #22c55e;
+    /* Green 500 */
+    --complete-hover: #16a34a;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 2rem;
+}
+
+/* --- Main App Container & Header --- */
+#root {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.app-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* --- Base Card Style --- */
+.card {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* --- Create Todo Form --- */
+.create-todo-card input[type="text"] {
+    width: calc(100% - 24px);
+    padding: 12px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.create-todo-card input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.add-button {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 14px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* --- Todo List Styling --- */
+.todos-container {
+    display: grid;
+    gap: 1rem;
+}
+
+.todo-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+}
+
+.todo-content h1 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 0 0 0.25rem 0;
+}
+
+.todo-content h2 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin: 0;
+}
+
+.todo-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.icon-button {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.mark-button {
+    color: var(--text-secondary);
+}
+
+.mark-button:hover {
+    background-color: #e0f2fe;
+    /* Light blue */
+    color: var(--primary-color);
+}
+
+.delete-button {
+    color: var(--text-secondary);
+}
+
+.delete-button:hover {
+    background-color: #fee2e2;
+    /* Light red */
+    color: var(--delete-color);
+}
+
+.completed .todo-content h1,
+.completed .todo-content h2 {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+.completed-icon {
+    color: var(--complete-color);
+}
+
+/* --- Empty/Loading State --- */
+.info-state {
+    text-align: center;
+    padding: 2rem;
+    color: var(--text-secondary);
+}

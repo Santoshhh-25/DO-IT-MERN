@@ -59,7 +59,7 @@ app.put("/completed", async function (req, res) {
         return;
     }
     await todo.updateOne({
-        _id: req.body.id
+        _id: req.body._id
     }, {
         completed: true
 
@@ -68,4 +68,15 @@ app.put("/completed", async function (req, res) {
     res.json({
         msg: "Todo marked as completed"
     })
-}) 
+})
+
+app.delete("/todo/:id", async function (req, res) {
+    const todoId = req.params.id;
+    try {
+        await todo.deleteOne({ _id: todoId });
+        res.json({ msg: "Todo deleted successfully" });
+    } catch (e) {
+        res.status(500).json({ msg: "Error deleting todo" });
+
+    }
+})
